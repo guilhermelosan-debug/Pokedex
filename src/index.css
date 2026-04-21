@@ -1,0 +1,181 @@
+/* ======================================================
+   POKÉDEX VGC — Design System
+   Tokens canônicos para espaçamento, tipografia, cores,
+   sombras, raios e transições.
+   ====================================================== */
+
+:root {
+  /* ── Brand ── */
+  --color-brand:        #CC0000;
+  --color-brand-light:  #FF3B3B;
+  --color-brand-dark:   #9B0000;
+
+  /* ── Success / Danger ── */
+  --color-success: #34A853;
+  --color-danger:  #EA4335;
+  --color-fav:     #FF3B3B;
+
+  /* ── Neutrals ── */
+  --color-white:      #FFFFFF;
+  --color-bg:         #F4F5F7;
+  --color-surface:    #FFFFFF;
+  --color-surface-2:  #F4F5F7;
+  --color-border:     #ECEDF0;
+  --color-text:       #1A1B1E;
+  --color-text-2:     #5A5E6B;
+  --color-text-3:     #9EA3B0;
+
+  /* ── Typography ── */
+  --font: 'Poppins', sans-serif;
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+  --fw-extrabold: 800;
+  --fw-black:     900;
+
+  --text-xs:   11px;
+  --text-sm:   13px;
+  --text-base: 15px;
+  --text-md:   17px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  30px;
+  --text-3xl:  38px;
+  --text-4xl:  48px;
+
+  /* ── Spacing (base 4 px) ── */
+  --s1:  4px;
+  --s2:  8px;
+  --s3:  12px;
+  --s4:  16px;
+  --s5:  20px;
+  --s6:  24px;
+  --s8:  32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+
+  /* ── Radius ── */
+  --r-xs:   6px;
+  --r-sm:   10px;
+  --r-md:   16px;
+  --r-lg:   24px;
+  --r-xl:   32px;
+  --r-full: 999px;
+
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 3px rgba(0,0,0,.06);
+  --shadow-sm: 0 2px 8px  rgba(0,0,0,.08);
+  --shadow-md: 0 6px 20px rgba(0,0,0,.10);
+  --shadow-lg: 0 12px 36px rgba(0,0,0,.13);
+  --shadow-xl: 0 20px 60px rgba(0,0,0,.18);
+
+  /* ── Transitions ── */
+  --t-fast:   150ms ease;
+  --t-base:   250ms ease;
+  --t-spring: 450ms cubic-bezier(.34,1.56,.64,1);
+
+  /* ── Z-index ── */
+  --z-card:    1;
+  --z-sticky: 50;
+  --z-fixed: 100;
+  --z-overlay: 200;
+  --z-modal:   300;
+
+  /* ── Layout ── */
+  --header-h:  72px;
+  --nav-h:     68px;
+  --page-w:    640px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea { font-family: inherit; }
+a { text-decoration: none; color: inherit; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+
+#root {
+  min-height: 100dvh;
+  padding-top: var(--header-h);
+  padding-bottom: var(--nav-h);
+}
+
+/* ── Page container ── */
+.page {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 0 var(--s4);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  font-weight: var(--fw-bold);
+  border: none;
+  border-radius: var(--r-full);
+  cursor: pointer;
+  transition: background var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+.btn:active { transform: scale(.97); }
+
+.btn-primary {
+  background: var(--color-brand);
+  color: var(--color-white);
+  padding: var(--s3) var(--s8);
+  font-size: var(--text-base);
+  height: 48px;
+}
+.btn-primary:hover { background: var(--color-brand-dark); }
+
+.btn-ghost {
+  background: var(--color-border);
+  color: var(--color-text);
+  padding: var(--s2) var(--s4);
+  font-size: var(--text-sm);
+}
+.btn-ghost:hover { background: var(--color-text-3); }
+
+/* ── Section labels ── */
+.section-label {
+  font-size: var(--text-xs);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-3);
+  margin-bottom: var(--s3);
+}
+
+/* ── Skeleton loader ── */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--r-sm);
+}

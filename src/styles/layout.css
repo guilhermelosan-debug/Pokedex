@@ -1,0 +1,105 @@
+/* ── HEADER ── */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--header-h);
+  background: var(--color-brand);
+  z-index: var(--z-fixed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  box-shadow: 0 4px 20px rgba(204,0,0,.3);
+}
+
+.search-container {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: 0 var(--s5);
+}
+
+.search-bar {
+  width: 100%;
+  height: 46px;
+  background: var(--color-white);
+  border: none;
+  border-radius: var(--r-full);
+  padding: 0 var(--s5) 0 44px;
+  font-size: var(--text-base);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  box-shadow: 0 6px 24px rgba(0,0,0,.15);
+  transition: box-shadow var(--t-fast);
+  outline: none;
+}
+.search-bar::placeholder { color: var(--color-text-3); }
+.search-bar:focus      { box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+
+.search-icon {
+  position: absolute;
+  left: 34px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-3);
+  pointer-events: none;
+  display: flex;
+}
+
+/* ── SEARCH DROPDOWN ── */
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + var(--s2));
+  left: var(--s5);
+  right: var(--s5);
+  background: var(--color-white);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--color-border);
+  max-height: 340px;
+  overflow-y: auto;
+  z-index: var(--z-overlay);
+  overflow: hidden;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s5);
+  cursor: pointer;
+  transition: background var(--t-fast);
+  border-bottom: 1px solid var(--color-border);
+}
+.dropdown-item:last-child { border-bottom: none; }
+.dropdown-item:hover      { background: var(--color-bg); }
+
+.item-id   { font-size: var(--text-sm); font-weight: var(--fw-bold); color: var(--color-text-3); min-width: 52px; }
+.item-name { font-weight: var(--fw-semibold); text-transform: capitalize; }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: var(--nav-h);
+  background: var(--color-white);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: var(--z-fixed);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-3);
+  font-size: 11px;
+  font-weight: var(--fw-semibold);
+  transition: color var(--t-fast);
+  padding: var(--s2) var(--s5);
+}
+.nav-item svg { width: 22px; height: 22px; }
+.nav-item.active { color: var(--color-brand); }
